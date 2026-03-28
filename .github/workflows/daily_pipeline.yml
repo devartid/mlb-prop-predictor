@@ -17,37 +17,43 @@ jobs:
     runs-on: self-hosted      # <-- YOUR Mac runs this, not GitHub's cloud
     timeout-minutes: 90
 
+    env:
+      # Absolute path to the live project — venv and DB live here, not in _work
+      PROJECT_APP: /Users/dominickdevarti/Desktop/Coding Projects/Sports Betting/Baseball Predictive Model/app
+      PYTHON: /Users/dominickdevarti/Desktop/Coding Projects/Sports Betting/Baseball Predictive Model/app/.venv/bin/python3
+
     steps:
-      # ── 1. Pull latest code ──────────────────────────────────────────────────
-      - name: Checkout latest
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
+      # ── 1. Pull latest code into the live project folder ─────────────────────
+      - name: Pull latest code
+        run: |
+          cd "$PROJECT_APP"
+          git -C "$PROJECT_APP/.." pull --ff-only || true
 
       # ── 2. Resolve yesterday's outcomes ─────────────────────────────────────
       - name: Resolve yesterday's bet outcomes
-        working-directory: app
-        run: .venv/bin/python3 tools/run_pipeline.py track-outcomes || true
-        # '|| true' so a missing boxscore never blocks today's predictions
+        run: |
+          cd "$PROJECT_APP"
+          "$PYTHON" tools/run_pipeline.py track-outcomes || true
 
       # ── 3. Scrape today's odds ───────────────────────────────────────────────
       - name: Scrape today's odds
-        working-directory: app
-        run: .venv/bin/python3 tools/run_pipeline.py scrape-odds
+        run: |
+          cd "$PROJECT_APP"
+          "$PYTHON" tools/run_pipeline.py scrape-odds
 
       # ── 4. Generate today's predictions ─────────────────────────────────────
       - name: Generate predictions
-        working-directory: app
-        run: .venv/bin/python3 tools/run_pipeline.py predict
+        run: |
+          cd "$PROJECT_APP"
+          "$PYTHON" tools/run_pipeline.py predict
 
       # ── 5. Commit prediction file back to GitHub ─────────────────────────────
       - name: Commit and push predictions
         run: |
+          cd "$PROJECT_APP/.."
           git config user.name  "MLB Pipeline Bot"
           git config user.email "bot@mlbproppredictor.local"
-
           git add app/data/predictions/
-
           if git diff --staged --quiet; then
             echo "No new predictions to commit."
           else
@@ -57,15 +63,12 @@ jobs:
 
       # ── 6. (Weekly) full data update — Mondays only ──────────────────────────
       - name: Weekly full data update
-        if: github.event_name == 'schedule' && format('{0}', toJSON(fromJSON('["Mon"]')[0])) != ''
-        working-directory: app
         run: |
           DAY=$(date +%u)   # 1=Mon ... 7=Sun
           if [ "$DAY" = "1" ]; then
             echo "Monday — running full data update..."
-            .venv/bin/python3 tools/run_pipeline.py update \
-              --skip-scrape-odds \
-              --skip-predict
+            cd "$PROJECT_APP"
+            "$PYTHON" tools/run_pipeline.py update --skip-scrape-odds --skip-predict
           else
             echo "Not Monday (day=$DAY) — skipping full update."
           fi

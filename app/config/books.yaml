@@ -1,0 +1,49 @@
+# books.yaml
+# ==========
+# Sportsbook availability config.
+# Comment out any book you don't have access to.
+#
+# Florida users: Hard Rock Bet is the only legal online sportsbook in FL.
+# Uncomment hard_rock_bet and comment out the rest if you're in Florida.
+#
+# Supported values (must match DK scraper bookmaker field, lowercase):
+#   draftkings, fanduel, betmgm, caesars, pointsbet, bet365, hard_rock_bet,
+#   fanatics, espnbet, betrivers, pinnacle, fliff, williamhill, unibet
+
+available_books:
+  - draftkings
+  - fanduel
+  - betmgm
+  - caesars
+  - hard_rock_bet
+  - fanatics
+  - espnbet
+  - betrivers
+  # - pointsbet
+  # - bet365
+  # - pinnacle      # sharp book, no US retail presence
+  # - fliff         # social sportsbook / sweepstakes
+  # - williamhill   # limited US availability
+  # - unibet        # limited US availability
+
+# Only show bets where model edge over fair market probability exceeds this.
+# 0.0  = show everything (any positive edge)
+# 2.0  = minimum 2 percentage points of edge required
+# 5.0  = only high-conviction edges
+min_edge_pct: 0.0
+
+# Minimum EV (per $100 wagered) required to appear in the ★ BET THESE section.
+# Bets with positive model edge but EV below this threshold go to the ◇ WATCH ONLY section.
+# 0.0  = any positive EV qualifies
+# 1.0  = at least $1 expected profit per $100 bet (recommended: filters out noise)
+# 2.0  = higher conviction EV plays only
+min_ev_per_100: 1.0
+
+# Fractional Kelly to use for stake sizing.
+# Full Kelly (1.0) is too aggressive for sports betting — use 0.25 or 0.5.
+# 0.25 = quarter Kelly (recommended: preserves 87% of EV, much lower variance)
+# 0.50 = half Kelly
+kelly_fraction: 0.25
+
+# Your bankroll in dollars (used to convert Kelly % to dollar amounts in output).
+bankroll: 100

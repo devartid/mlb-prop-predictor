@@ -1,0 +1,43 @@
+{
+  "source": "The Odds API market taxonomy + common sportsbook MLB props",
+  "last_updated": "2026-03-18",
+  "player_batting_props": [
+    {"market_key": "batter_hits", "feature_column": "hits", "threshold_props": [1, 2, 3, 4]},
+    {"market_key": "batter_total_bases", "feature_column": "total_bases", "threshold_props": [2, 3, 4, 5]},
+    {"market_key": "batter_home_runs", "feature_column": "home_runs", "threshold_props": [1, 2]},
+    {"market_key": "batter_singles", "feature_column": "singles", "threshold_props": [1, 2]},
+    {"market_key": "batter_doubles", "feature_column": "doubles", "threshold_props": [1, 2]},
+    {"market_key": "batter_triples", "feature_column": "triples", "threshold_props": [1]},
+    {"market_key": "batter_rbis", "feature_column": "rbi", "threshold_props": [1, 2, 3]},
+    {"market_key": "batter_runs_scored", "feature_column": "runs", "threshold_props": [1, 2]},
+    {"market_key": "batter_hits_runs_rbis", "feature_column": "hits_runs_rbis", "threshold_props": [2, 3, 4]},
+    {"market_key": "batter_walks", "feature_column": "walks", "threshold_props": [1, 2]},
+    {"market_key": "batter_strikeouts", "feature_column": "strikeouts", "threshold_props": [1, 2, 3]},
+    {"market_key": "batter_stolen_bases", "feature_column": "stolen_bases", "threshold_props": [1, 2]}
+  ],
+  "player_pitching_props": [
+    {"market_key": "pitcher_strikeouts", "feature_column": "strikeouts", "threshold_props": [3, 5, 7, 9]},
+    {"market_key": "pitcher_outs", "feature_column": "outs_recorded", "threshold_props": [12, 15, 18]},
+    {"market_key": "pitcher_hits_allowed", "feature_column": "hits_allowed", "threshold_props": [3, 5, 7]},
+    {"market_key": "pitcher_walks", "feature_column": "walks", "threshold_props": [1, 2, 3]},
+    {"market_key": "pitcher_earned_runs", "feature_column": "earned_runs", "threshold_props": [1, 2, 3]},
+    {"market_key": "pitcher_record_a_win", "feature_column": "pitcher_record_a_win", "threshold_props": [1]}
+  ],
+  "team_game_props": [
+    {"market_key": "h2h", "feature_column": "team_win"},
+    {"market_key": "spreads", "feature_column": "run_line_cover"},
+    {"market_key": "totals", "feature_column": "game_total_runs"},
+    {"market_key": "team_totals", "feature_column": "team_runs"},
+    {"market_key": "totals_1st_5_innings", "feature_column": "first5_total_runs"},
+    {"market_key": "h2h_1st_5_innings", "feature_column": "first5_moneyline"}
+  ],
+  "alternate_markets": [
+    "batter_hits_alternate",
+    "batter_total_bases_alternate",
+    "batter_home_runs_alternate",
+    "batter_rbis_alternate",
+    "pitcher_strikeouts_alternate",
+    "pitcher_hits_allowed_alternate",
+    "pitcher_walks_alternate"
+  ]
+}

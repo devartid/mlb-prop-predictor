@@ -1,0 +1,211 @@
+{
+  "prop_key": "tb_2plus",
+  "prop_type": "batter",
+  "n_train": 320247,
+  "n_test": 49053,
+  "test_season": 2024,
+  "feature_cols": [
+    "at_bats",
+    "is_postseason",
+    "hits_l1",
+    "hits_l2",
+    "hits_l3",
+    "hr_l1",
+    "tb_l1",
+    "no_hit_prev_1",
+    "no_hit_prev_2",
+    "no_hit_prev_3",
+    "no_hr_prev_2",
+    "hit_prev_1",
+    "hit_prev_2",
+    "hr_prev_1",
+    "hits_avg_3_prior",
+    "hits_avg_5_prior",
+    "tb_avg_3_prior",
+    "tb_avg_5_prior",
+    "hr_avg_10_prior",
+    "is_home",
+    "hr_factor",
+    "run_factor",
+    "hr_factor_for_batter",
+    "temp_f",
+    "wind_speed_mph",
+    "weather_is_factor",
+    "opp_weak_defense",
+    "is_night_game",
+    "platoon_advantage",
+    "career_hit_rate",
+    "career_hr_rate",
+    "career_bb_rate",
+    "career_iso",
+    "career_woba",
+    "career_k_pct",
+    "career_bb_pct",
+    "career_swstr_pct",
+    "career_avg_hits_pg",
+    "career_avg_hr_pg",
+    "career_avg_tb_pg",
+    "career_barrel_pct",
+    "career_xwoba",
+    "player_age",
+    "had_major_injury",
+    "age_curve_factor",
+    "game_month",
+    "h2h_ba",
+    "h2h_k_rate",
+    "h2h_games",
+    "h2h_ab",
+    "predicted_pa",
+    "book_implied_prob",
+    "game_total",
+    "home_win_implied_prob"
+  ],
+  "test_auc": 0.7334,
+  "test_logloss": 0.5524,
+  "test_brier": 0.1875,
+  "test_hit_rate": 0.3298,
+  "test_calibration": [
+    {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "n": 5656,
+      "actual_rate": 0.0598,
+      "predicted_rate": 0.0633,
+      "calibration_error": 0.0035
+    },
+    {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "n": 6604,
+      "actual_rate": 0.1502,
+      "predicted_rate": 0.1517,
+      "calibration_error": 0.0015
+    },
+    {
+      "bin_low": 0.2,
+      "bin_high": 0.3,
+      "n": 9177,
+      "actual_rate": 0.239,
+      "predicted_rate": 0.2516,
+      "calibration_error": 0.0126
+    },
+    {
+      "bin_low": 0.3,
+      "bin_high": 0.4,
+      "n": 9243,
+      "actual_rate": 0.3403,
+      "predicted_rate": 0.3543,
+      "calibration_error": 0.014
+    },
+    {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "n": 9541,
+      "actual_rate": 0.4218,
+      "predicted_rate": 0.4406,
+      "calibration_error": 0.0189
+    },
+    {
+      "bin_low": 0.5,
+      "bin_high": 0.6,
+      "n": 3489,
+      "actual_rate": 0.5314,
+      "predicted_rate": 0.5482,
+      "calibration_error": 0.0168
+    },
+    {
+      "bin_low": 0.6,
+      "bin_high": 0.7,
+      "n": 3568,
+      "actual_rate": 0.6233,
+      "predicted_rate": 0.6418,
+      "calibration_error": 0.0184
+    },
+    {
+      "bin_low": 0.7,
+      "bin_high": 0.8,
+      "n": 1174,
+      "actual_rate": 0.7487,
+      "predicted_rate": 0.7415,
+      "calibration_error": 0.0072
+    },
+    {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "n": 549,
+      "actual_rate": 0.8725,
+      "predicted_rate": 0.8448,
+      "calibration_error": 0.0277
+    },
+    {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "n": 52,
+      "actual_rate": 0.9231,
+      "predicted_rate": 0.9187,
+      "calibration_error": 0.0043
+    }
+  ],
+  "top_features": [
+    {
+      "col": "at_bats",
+      "importance": 0.60394
+    },
+    {
+      "col": "h2h_ba",
+      "importance": 0.24377
+    },
+    {
+      "col": "h2h_games",
+      "importance": 0.04151
+    },
+    {
+      "col": "h2h_ab",
+      "importance": 0.03993
+    },
+    {
+      "col": "career_avg_tb_pg",
+      "importance": 0.01096
+    },
+    {
+      "col": "career_hr_rate",
+      "importance": 0.01089
+    },
+    {
+      "col": "career_avg_hr_pg",
+      "importance": 0.00424
+    },
+    {
+      "col": "temp_f",
+      "importance": 0.00361
+    },
+    {
+      "col": "predicted_pa",
+      "importance": 0.00338
+    },
+    {
+      "col": "career_hit_rate",
+      "importance": 0.00283
+    },
+    {
+      "col": "is_home",
+      "importance": 0.00236
+    },
+    {
+      "col": "game_total",
+      "importance": 0.00217
+    },
+    {
+      "col": "book_implied_prob",
+      "importance": 0.0021
+    },
+    {
+      "col": "wind_speed_mph",
+      "importance": 0.00204
+    },
+    {
+      "col": "hr_factor_for_batter",
+      "importance": 0.00198
+    }
+  ]
+}

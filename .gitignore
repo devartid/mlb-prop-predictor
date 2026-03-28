@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+app/.venv/
+.venv/
+
+# Large data files — ignore specific dirs/files, NOT the whole app/data folder
+app/data/baseball.duckdb
+app/data/baseball.duckdb.wal
+app/data/mlb_statsapi/
+app/data/statcast/
+app/data/pybaseball_cache/
+app/data/raw/
+app/data/cache/
+app/data/*.parquet
+app/data/*.csv
+# predictions/ and models/ are intentionally NOT excluded — they're committed
+
+# Prediction CSV exports at project root (use the JSONs in app/data/predictions/ instead)
+predictions_*.csv
+
+# PyInstaller build artifacts
+app/build/
+app/dist/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# GitHub runner service (installed locally)
+_work/
+runner/
+
+# Secrets / keys
+*.env
+.env*
+config/secrets.yaml
+config/api_keys.yaml
+
+# Large chat/session files
+chat.json
+*.jsonl
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDEs
+.idea/
+.vscode/
+*.swp

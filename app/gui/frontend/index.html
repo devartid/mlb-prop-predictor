@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MLB Prop Predictor</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <header>
+      <div class="header-left">
+        <span class="logo">⚾</span>
+        <span class="app-title">MLB Prop Predictor</span>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="bets">Today's Bets</button>
+        <button class="tab" data-tab="history">Bet History</button>
+        <button class="tab" data-tab="settings">Settings</button>
+        <button class="tab" data-tab="pipeline">Pipeline</button>
+      </nav>
+      <div class="header-right">
+        <span id="header-date" class="header-date"></span>
+        <span id="status-indicator" class="status-dot idle" title="Idle"></span>
+      </div>
+    </header>
+
+    <!-- ── Tab panels ──────────────────────────────────────── -->
+    <main>
+
+      <!-- TODAY'S BETS -->
+      <section id="tab-bets" class="tab-panel active">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <span class="panel-title">Today's Bets</span>
+            <select id="date-picker" class="select-sm"></select>
+            <span id="bets-refreshed" class="refreshed-label"></span>
+          </div>
+          <div class="toolbar-right">
+            <div class="filter-chips" id="tier-filters">
+              <label class="chip active"><input type="checkbox" value="STRONG" checked> STRONG</label>
+              <label class="chip active"><input type="checkbox" value="GOOD" checked> GOOD</label>
+              <label class="chip active"><input type="checkbox" value="LEAN" checked> LEAN</label>
+            </div>
+            <button class="btn btn-secondary" onclick="loadBets()">↻ Reload</button>
+            <button class="btn btn-accent" id="btn-refresh-odds" onclick="runRefreshAll()">📡 Refresh Odds &amp; Predict</button>
+          </div>
+        </div>
+        <div id="today-banner"></div>
+        <div id="bets-content" class="bets-content">
+          <div class="empty-state">Loading predictions…</div>
+        </div>
+      </section>
+
+      <!-- BET HISTORY -->
+      <section id="tab-history" class="tab-panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <span class="panel-title">Betting Record</span>
+            <span id="history-refreshed" class="refreshed-label"></span>
+          </div>
+          <div class="toolbar-right">
+            <select id="record-season" class="select-sm">
+              <option value="">All Seasons</option>
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadRecord()">↻ Refresh</button>
+            <button class="btn btn-primary" onclick="runTrackOutcomes()">✅ Resolve Outcomes</button>
+          </div>
+        </div>
+        <div id="record-content" class="record-content">
+          <div class="empty-state">Loading record…</div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <span class="panel-title">Sportsbooks & Settings</span>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+          </div>
+        </div>
+        <div id="settings-content" class="settings-content">
+          <div class="empty-state">Loading settings…</div>
+        </div>
+      </section>
+
+      <!-- PIPELINE -->
+      <section id="tab-pipeline" class="tab-panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <span class="panel-title">Run &amp; Update</span>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-secondary" onclick="clearLog()">Clear Log</button>
+          </div>
+        </div>
+        <div class="pipeline-layout">
+          <div class="pipeline-buttons">
+
+            <!-- Primary daily actions -->
+            <div class="pipeline-group">
+              <h3>DAILY ACTIONS</h3>
+              <button class="btn btn-pipeline btn-pipeline-accent" onclick="runPipeline('git-pull')">
+                <span class="btn-icon">⬇️</span>
+                <div>
+                  <span class="btn-label">Pull Latest from GitHub</span>
+                  <span class="btn-desc">Sync prediction files committed by the automatic daily GitHub run</span>
+                </div>
+              </button>
+              <button class="btn btn-pipeline" onclick="runPipeline('update')">
+                <span class="btn-icon">🔄</span>
+                <div>
+                  <span class="btn-label">Full Daily Update</span>
+                  <span class="btn-desc">Run manually — pulls new stats, refreshes odds, and generates today's bets</span>
+                </div>
+              </button>
+              <button class="btn btn-pipeline" onclick="runPipeline('track-outcomes')">
+                <span class="btn-icon">✅</span>
+                <div>
+                  <span class="btn-label">Resolve Yesterday's Results</span>
+                  <span class="btn-desc">Run after games end — marks each bet as a win or loss in your history</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Secondary on-demand -->
+            <div class="pipeline-group">
+              <h3>ON DEMAND</h3>
+              <button class="btn btn-pipeline" onclick="runPipeline('scrape-odds')">
+                <span class="btn-icon">📡</span>
+                <div>
+                  <span class="btn-label">Refresh Odds Only</span>
+                  <span class="btn-desc">Re-fetch today's lines if odds have moved since this morning</span>
+                </div>
+              </button>
+              <button class="btn btn-pipeline" onclick="runPipeline('predict')">
+                <span class="btn-icon">🎯</span>
+                <div>
+                  <span class="btn-label">Regenerate Predictions</span>
+                  <span class="btn-desc">Re-run the model with current odds (use after refreshing odds)</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Advanced / rarely needed -->
+            <div class="pipeline-group" id="advanced-group" style="display:none">
+              <h3>ADVANCED</h3>
+              <button class="btn btn-pipeline" onclick="runPipeline('build-db')">
+                <span class="btn-icon">🗄</span>
+                <div>
+                  <span class="btn-label">Rebuild Database</span>
+                  <span class="btn-desc">Only needed after a data error or fresh install</span>
+                </div>
+              </button>
+              <button class="btn btn-pipeline" onclick="runPipeline('build-features')">
+                <span class="btn-icon">⚙️</span>
+                <div>
+                  <span class="btn-label">Rebuild Features</span>
+                  <span class="btn-desc">Only needed after a model update or fresh install</span>
+                </div>
+              </button>
+            </div>
+            <button class="btn btn-secondary" style="width:100%;margin-top:4px;font-size:12px"
+              onclick="toggleAdvanced()">⚙ Show Advanced Options</button>
+
+          </div>
+          <div class="pipeline-log-panel">
+            <div class="log-header">
+              <span id="log-title">Activity Log</span>
+              <span id="log-status" class="log-status"></span>
+            </div>
+            <div id="pipeline-log" class="pipeline-log"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

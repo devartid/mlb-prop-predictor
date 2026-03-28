@@ -1,0 +1,187 @@
+{
+  "prop_key": "k_4plus",
+  "prop_type": "pitcher",
+  "n_train": 108882,
+  "n_test": 17351,
+  "test_season": 2024,
+  "feature_cols": [
+    "rest_days",
+    "k_l1",
+    "k_avg_3_prior",
+    "k_avg_5_prior",
+    "k5_prev_1",
+    "k5_prev_2",
+    "pitches_last_start",
+    "ip_last_3_starts",
+    "pitches_season_ytd",
+    "opp_team_k_rate",
+    "is_home",
+    "hr_factor",
+    "run_factor",
+    "temp_f",
+    "wind_speed_mph",
+    "weather_is_factor",
+    "is_night_game",
+    "career_k3_rate",
+    "career_k5_rate",
+    "career_k6_rate",
+    "career_avg_k_pg",
+    "career_k_pct",
+    "career_swstr_pct",
+    "career_bb_pct",
+    "player_age",
+    "had_major_injury",
+    "age_curve_factor",
+    "game_month",
+    "game_total",
+    "home_win_implied_prob"
+  ],
+  "test_auc": 0.9468,
+  "test_logloss": 0.2257,
+  "test_brier": 0.0682,
+  "test_hit_rate": 0.2138,
+  "test_calibration": [
+    {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "n": 12151,
+      "actual_rate": 0.0188,
+      "predicted_rate": 0.0213,
+      "calibration_error": 0.0025
+    },
+    {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "n": 215,
+      "actual_rate": 0.1395,
+      "predicted_rate": 0.1397,
+      "calibration_error": 0.0002
+    },
+    {
+      "bin_low": 0.2,
+      "bin_high": 0.3,
+      "n": 113,
+      "actual_rate": 0.2832,
+      "predicted_rate": 0.2536,
+      "calibration_error": 0.0295
+    },
+    {
+      "bin_low": 0.3,
+      "bin_high": 0.4,
+      "n": 202,
+      "actual_rate": 0.3218,
+      "predicted_rate": 0.3549,
+      "calibration_error": 0.0331
+    },
+    {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "n": 326,
+      "actual_rate": 0.4908,
+      "predicted_rate": 0.4537,
+      "calibration_error": 0.0371
+    },
+    {
+      "bin_low": 0.5,
+      "bin_high": 0.6,
+      "n": 636,
+      "actual_rate": 0.5597,
+      "predicted_rate": 0.5555,
+      "calibration_error": 0.0042
+    },
+    {
+      "bin_low": 0.6,
+      "bin_high": 0.7,
+      "n": 918,
+      "actual_rate": 0.6383,
+      "predicted_rate": 0.651,
+      "calibration_error": 0.0127
+    },
+    {
+      "bin_low": 0.7,
+      "bin_high": 0.8,
+      "n": 1095,
+      "actual_rate": 0.7306,
+      "predicted_rate": 0.7534,
+      "calibration_error": 0.0228
+    },
+    {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "n": 1266,
+      "actual_rate": 0.8294,
+      "predicted_rate": 0.8511,
+      "calibration_error": 0.0217
+    },
+    {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "n": 429,
+      "actual_rate": 0.9371,
+      "predicted_rate": 0.9217,
+      "calibration_error": 0.0153
+    }
+  ],
+  "top_features": [
+    {
+      "col": "pitches_season_ytd",
+      "importance": 0.82193
+    },
+    {
+      "col": "ip_last_3_starts",
+      "importance": 0.04827
+    },
+    {
+      "col": "career_k6_rate",
+      "importance": 0.03585
+    },
+    {
+      "col": "k_avg_5_prior",
+      "importance": 0.02753
+    },
+    {
+      "col": "career_k5_rate",
+      "importance": 0.01148
+    },
+    {
+      "col": "career_k_pct",
+      "importance": 0.00955
+    },
+    {
+      "col": "pitches_last_start",
+      "importance": 0.00822
+    },
+    {
+      "col": "career_k3_rate",
+      "importance": 0.00619
+    },
+    {
+      "col": "opp_team_k_rate",
+      "importance": 0.0061
+    },
+    {
+      "col": "k_avg_3_prior",
+      "importance": 0.00572
+    },
+    {
+      "col": "career_avg_k_pg",
+      "importance": 0.00458
+    },
+    {
+      "col": "rest_days",
+      "importance": 0.00342
+    },
+    {
+      "col": "career_swstr_pct",
+      "importance": 0.00192
+    },
+    {
+      "col": "career_bb_pct",
+      "importance": 0.00141
+    },
+    {
+      "col": "home_win_implied_prob",
+      "importance": 0.00138
+    }
+  ]
+}

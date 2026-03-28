@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large generated data — ignore specific items, not the whole folder
+data/baseball.duckdb
+data/baseball.duckdb.wal
+data/mlb_statsapi/
+data/statcast/
+data/pybaseball_cache/
+data/raw/
+data/cache/
+data/*.parquet
+data/*.csv
+build/
+dist/
+# data/predictions/ and data/models/ are committed to git

@@ -1,0 +1,71 @@
+name: Daily MLB Predictions
+
+# Runs at 9:30 AM Eastern every day on YOUR Mac (self-hosted runner).
+# Your Mac must be awake and the runner service must be running.
+# GitHub just triggers and logs the run — all computation happens locally.
+
+on:
+  schedule:
+    - cron: '30 13 * * *'   # 9:30 AM EST (UTC-5) / 10:30 AM EDT (UTC-4 summer)
+  workflow_dispatch:          # "Run workflow" button on GitHub for manual triggers
+
+permissions:
+  contents: write             # needed to commit prediction files back to the repo
+
+jobs:
+  daily-pipeline:
+    runs-on: self-hosted      # <-- YOUR Mac runs this, not GitHub's cloud
+    timeout-minutes: 90
+
+    steps:
+      # ── 1. Pull latest code ──────────────────────────────────────────────────
+      - name: Checkout latest
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # ── 2. Resolve yesterday's outcomes ─────────────────────────────────────
+      - name: Resolve yesterday's bet outcomes
+        working-directory: app
+        run: .venv/bin/python3 tools/run_pipeline.py track-outcomes || true
+        # '|| true' so a missing boxscore never blocks today's predictions
+
+      # ── 3. Scrape today's odds ───────────────────────────────────────────────
+      - name: Scrape today's odds
+        working-directory: app
+        run: .venv/bin/python3 tools/run_pipeline.py scrape-odds
+
+      # ── 4. Generate today's predictions ─────────────────────────────────────
+      - name: Generate predictions
+        working-directory: app
+        run: .venv/bin/python3 tools/run_pipeline.py predict
+
+      # ── 5. Commit prediction file back to GitHub ─────────────────────────────
+      - name: Commit and push predictions
+        run: |
+          git config user.name  "MLB Pipeline Bot"
+          git config user.email "bot@mlbproppredictor.local"
+
+          git add app/data/predictions/
+
+          if git diff --staged --quiet; then
+            echo "No new predictions to commit."
+          else
+            git commit -m "auto: predictions $(date +'%Y-%m-%d') [skip ci]"
+            git push
+          fi
+
+      # ── 6. (Weekly) full data update — Mondays only ──────────────────────────
+      - name: Weekly full data update
+        if: github.event_name == 'schedule' && format('{0}', toJSON(fromJSON('["Mon"]')[0])) != ''
+        working-directory: app
+        run: |
+          DAY=$(date +%u)   # 1=Mon ... 7=Sun
+          if [ "$DAY" = "1" ]; then
+            echo "Monday — running full data update..."
+            .venv/bin/python3 tools/run_pipeline.py update \
+              --skip-scrape-odds \
+              --skip-predict
+          else
+            echo "Not Monday (day=$DAY) — skipping full update."
+          fi

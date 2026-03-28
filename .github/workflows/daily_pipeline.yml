@@ -35,13 +35,19 @@ jobs:
           cd "$PROJECT_APP"
           "$PYTHON" tools/run_pipeline.py track-outcomes || true
 
-      # ── 3. Scrape today's odds ───────────────────────────────────────────────
+      # ── 3. Fetch today's lineups ─────────────────────────────────────────────
+      - name: Fetch today's lineups
+        run: |
+          cd "$PROJECT_APP"
+          "$PYTHON" tools/run_pipeline.py ingest-lineups || true
+
+      # ── 4. Scrape today's odds ───────────────────────────────────────────────
       - name: Scrape today's odds
         run: |
           cd "$PROJECT_APP"
           "$PYTHON" tools/run_pipeline.py scrape-odds
 
-      # ── 4. Generate today's predictions ─────────────────────────────────────
+      # ── 5. Generate today's predictions ─────────────────────────────────────
       - name: Generate predictions
         run: |
           cd "$PROJECT_APP"
